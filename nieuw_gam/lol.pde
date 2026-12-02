@@ -1,4 +1,6 @@
-
+//bom vangen = score -1;
+//score 0 = game over
+//maak een functie die het game over scherm tekent en die kirijgt als paramater mee, wat de final score is
 Balloon ballonnetje1 = new Balloon(150, 100, 2, 25, false);
 Balloon ballonnetje2 = new Balloon(200, 110, 4, 30, false);
 Balloon ballonnetje3 = new Balloon(300, 140, 2.5, 60, true);
@@ -10,20 +12,20 @@ Balloon[] ballonen = {
 
 float carpetX = 200;
 
-int score = 0;
-boolean gameOver = false;
+
 
 void setup()
 {
   size(500, 500);
 }
-
+int score = 0;
+boolean gameOver = false;
 void draw()
+
 {
   background(180, 225, 255);
 
-  if (gameOver == false)
-  {
+  if (!gameOver) {
     if (keyPressed)
     {
       if (keyCode == LEFT)
@@ -47,7 +49,7 @@ void draw()
       carpetX = 460;
     }
 
-    drawCarpet();
+    drawCarpet(carpetX);
 
     for (int i = 0; i < ballonen.length; i++)
     {
@@ -94,12 +96,15 @@ void draw()
     fill(0);
     textSize(20);
     text("Final score: " + score, 175, 280);
+   
+   
   }
 }
 
 
-void drawCarpet()
+void drawCarpet(float x)
 {
+  
   fill(0, 255, 155);
-  rect(carpetX - 40, 350, 80, 15);
+  rect(x - 40, 350, 80, 15);
 }
